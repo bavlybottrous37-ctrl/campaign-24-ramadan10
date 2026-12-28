@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تشغيل حملة ٢٤ يوم — العاشر من رمضان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body>
+  <!-- Passcode Lock Overlay -->
+  <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-bg-orb orb-1" aria-hidden="true"></div>
+    <div class="lock-bg-orb orb-2" aria-hidden="true"></div>
+    <div class="lock-bg-orb orb-3" aria-hidden="true"></div>
+    <form class="lock-card" id="lockForm" autocomplete="off">
+      <div class="lock-badge-icon" id="lockIconBox" aria-hidden="true">
+        <svg class="lock-svg-closed" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2.5"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <svg class="lock-svg-open" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2.5"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+      </div>
+      <div class="lock-eyebrow">خطة تشغيل ٢٤ يوم — العاشر من رمضان</div>
+      <h2 class="lock-title" id="lockTitle">أدخل كلمة المرور لفتح الخطة</h2>
+      <p class="lock-sub">هذه المنصة محمية بكلمة مرور للحفاظ على خصوصية بيانات الحملة والعملاء</p>
+
+      <div class="lock-input-wrap">
+        <input
+          type="password"
+          id="lockPasswordInput"
+          class="lock-input"
+          inputmode="numeric"
+          placeholder="••••••"
+          aria-label="كلمة المرور"
+          autofocus
+          required
+        />
+        <button type="button" class="lock-toggle-vis" id="lockToggleVis" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div class="lock-error" id="lockError" role="alert" aria-live="polite"></div>
+
+      <button type="submit" class="btn btn-primary lock-submit" id="lockSubmitBtn">
+        <span>فتح الخطة</span>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <label class="lock-remember">
+        <input type="checkbox" id="lockRemember" checked />
+        <span>تذكر الدخول خلال هذه الجلسة</span>
+      </label>
+    </form>
+  </div>
+
+  <div class="app-shell app-locked" id="appShell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">تشغيل ٢٤ يوم</span>
+          <span class="brand-sub">حملة العاشر من رمضان</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" title="إغلاق القائمة" aria-label="إغلاق القائمة">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-day-pill" id="sidebarDayPill">
+        <div class="day-pill-top">
+          <span>يوم التشغيل الحالي</span>
+          <strong id="sidebarDayNum">اليوم ١ من ٢٤</strong>
+        </div>
+        <div class="day-pill-bar">
+          <div class="day-pill-fill" id="sidebarDayFill" style="width: 4%"></div>
+        </div>
+        <span class="day-pill-phase" id="sidebarPhaseLabel">الأسبوع الأول: التأسيس والاستراتيجية</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">التشغيل الأساسي</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>لوحة التحكم</span>
+        </button>
+        <button class="nav-item" data-view="plan">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+          <span>خطة ٢٤ يوم</span>
+          <span class="nav-badge" id="navPlanBadge">0/0</span>
+        </button>
+        <button class="nav-item" data-view="production">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>الفيديوهات والعروض والتصاميم</span>
+        </button>
+
+        <div class="nav-group-label">العملاء والنمو</div>
+        <button class="nav-item" data-view="crm">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>نظام الـ CRM وإعادة التسويق</span>
+          <span class="nav-badge accent" id="navCrmBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="ads">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <span>الإعلانات الممولة</span>
+        </button>
+        <button class="nav-item" data-view="budget">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M12 14h4"/></svg>
+          <span>التكلفة والميزانية</span>
+        </button>
+
+        <div class="nav-group-label">التقارير والمستقبل</div>
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>التقارير الأسبوعية</span>
+        </button>
+        <button class="nav-item" data-view="results">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>العرض النهائي (٢٢–٢٤)</span>
+        </button>
+        <button class="nav-item" data-view="nextphase">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>الخطة القادمة والشحن</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="footer-action" id="btnLockApp" title="قفل المنصة بكلمة المرور">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>قفل الخطة</span>
+        </button>
+        <button class="footer-action" id="btnSettings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>الإعدادات والنسخ الاحتياطي</span>
+        </button>
+        <div class="save-indicator" id="saveIndicator">
+          <span class="dot"></span>
+          <span>محفوظ تلقائياً محلياً</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+            <p class="page-subtitle" id="pageSubtitle">نظرة شاملة على تشغيل حملة ٢٤ يوم — العاشر من رمضان</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="demo-chip" id="demoChip" title="البيانات الحالية تتضمن نماذج تجريبية قابلة للتعديل أو المسح">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>بيانات تشغيل قابلة للتعديل</span>
+          </div>
+          <button class="icon-btn" id="btnLockTop" title="قفل الخطة بكلمة المرور" aria-label="قفل الخطة">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+          <button class="icon-btn" id="btnPrint" title="طباعة التقرير الحالي / PDF" aria-label="طباعة">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button class="icon-btn" id="btnTheme" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل المظهر">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btnQuickAdd">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            <span>إضافة سريعة</span>
+          </button>
+        </div>
+        <div class="scroll-progress-bar" aria-hidden="true">
+          <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewContainer" tabindex="-1">
+        <!-- Views render dynamically here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts (ordered classic scripts so file:// works cleanly with zero build step) -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views/dashboard.js?v=2"></script>
+  <script src="js/views/plan.js?v=2"></script>
+  <script src="js/views/production.js?v=2"></script>
+  <script src="js/views/crm.js"></script>
+  <script src="js/views/ads.js"></script>
+  <script src="js/views/budget.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/results.js"></script>
+  <script src="js/views/nextphase.js"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
